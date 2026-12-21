@@ -1,0 +1,10 @@
+NAPREDAK.md
+CLAUDE.md
+
+# .NET build
+bin/
+obj/
+
+# Visual Studio
+.vs/
+*.user
