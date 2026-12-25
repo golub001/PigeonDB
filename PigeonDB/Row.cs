@@ -22,6 +22,13 @@ namespace PigeonDB
             Encoding.UTF8.GetBytes(Email, destination.Slice(EmailOffset, EmailSize));
             return;
         }
+        public static Row Deserialize(ReadOnlySpan<byte> source)
+        {
+            int id=BinaryPrimitives.ReadInt32LittleEndian(source.Slice(IdOffset,IdSize));
+            string username=Encoding.UTF8.GetString(source.Slice(UserOffset, UsernameSize)).TrimEnd('\0');
+            string email=Encoding.UTF8.GetString(source.Slice(EmailOffset,EmailSize)).TrimEnd('\0');
+            return new Row(id, username, email);
+        }
         
     }
 }
