@@ -22,7 +22,7 @@
             
             if (RowIndex == 0 && pages[PageNumber]==null)
             {
-                pages[PageNumber]=new byte[RowsPerPage*Row.Size];
+                pages[PageNumber]=new byte[PageSize];
             }
             return pages[PageNumber].AsSpan(RowIndex*Row.Size,Row.Size);
         }
