@@ -29,6 +29,9 @@ namespace PigeonDB
             string email=Encoding.UTF8.GetString(source.Slice(EmailOffset,EmailSize)).TrimEnd('\0');
             return new Row(id, username, email);
         }
-        
+        public override String ToString()
+        {
+            return "id:" + Id + " username:" + Username + " email:" + Email;
+        }
     }
 }

@@ -3,6 +3,7 @@ internal class Program
 {
     private static int Main(string[] args)
     {
+        Table Table=new Table();
         string? userInput;
         while (true)
         {
@@ -30,21 +31,25 @@ internal class Program
                 if (statement == null) Console.WriteLine("Unrecognized keyword at start of '" + userInput + "'");
                 else
                 {
-                    Execute(statement);
+                    Execute(statement, Table);
                 }
             }
 
         }
     }
-    private static bool Execute(Statement statement)
+    private static bool Execute(Statement statement, Table Table)
     {
         switch (statement.Type)
         {
             case StatementType.Insert:
-                Console.WriteLine("to do insert logic");
-                return true;
+                bool check=Table.InsertRow(statement.RowInput!, out string s);
+                Console.WriteLine(s);
+                return check;
             case StatementType.Select:
-                Console.WriteLine("to do select logic");
+                foreach(Row row in Table.Select())
+                {
+                    Console.WriteLine(row.ToString());
+                }
                 return true;
             default: return false;
         }

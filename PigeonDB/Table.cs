@@ -27,14 +27,16 @@
             return pages[PageNumber].AsSpan(RowIndex*Row.Size,Row.Size);
         }
         
-        public bool InsertRow(Row row)
+        public bool InsertRow(Row row, out string s)
         {
             if (IsFull)
             {
+                s = "Table is full, insert is unsuccessful!";
                 return false;
             }
             row.Serialize(GetRowSpan(NumRows));
             NumRows++;
+            s = "Operation successful!";
             return true;
         }
         public IEnumerable<Row> Select()
