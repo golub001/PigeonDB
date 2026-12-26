@@ -10,7 +10,7 @@
         private readonly byte[]?[] pages=new byte[MaxPages][];
 
         public int NumRows { get; private set; }
-
+        public bool IsFull => NumRows >= MaxRows;
         private Span<byte> GetRowSpan(int RowNumber)
         {
             if (RowNumber < 0)
@@ -26,6 +26,23 @@
             }
             return pages[PageNumber].AsSpan(RowIndex*Row.Size,Row.Size);
         }
-
+        
+        public bool InsertRow(Row row)
+        {
+            if (IsFull)
+            {
+                return false;
+            }
+            row.Serialize(GetRowSpan(NumRows));
+            NumRows++;
+            return true;
+        }
+        public IEnumerable<Row> Select()
+        {
+            for (int i = 0; i < NumRows; i++)
+            {
+                yield return Row.Deserialize(GetRowSpan(i));
+            }
+        }
     }
 }
