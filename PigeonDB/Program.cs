@@ -3,14 +3,14 @@ internal class Program
 {
     private static int Main(string[] args)
     {
-        Table Table=new Table();
+        Table table=new Table();
         string? userInput;
         while (true)
         {
             Console.Write("db > ");
             userInput = Console.ReadLine();
             if (userInput == null) return 0;
-            if (userInput == "") continue;
+            if (string.IsNullOrWhiteSpace(userInput)) continue;
             if (userInput.StartsWith("."))
             {
                 switch (userInput)
@@ -27,26 +27,26 @@ internal class Program
             }
             else
             {
-                Statement? statement = Statement.PrepareStatement(userInput);
-                if (statement == null) Console.WriteLine("Unrecognized keyword at start of '" + userInput + "'");
+                Statement? statement = Statement.PrepareStatement(userInput,out string errorMessage);
+                if (statement == null) Console.WriteLine(errorMessage);
                 else
                 {
-                    Execute(statement, Table);
+                    Execute(statement, table);
                 }
             }
 
         }
     }
-    private static bool Execute(Statement statement, Table Table)
+    private static bool Execute(Statement statement, Table table)
     {
         switch (statement.Type)
         {
             case StatementType.Insert:
-                bool check=Table.InsertRow(statement.RowInput!, out string s);
+                bool check= table.InsertRow(statement.RowInput!, out string s);
                 Console.WriteLine(s);
                 return check;
             case StatementType.Select:
-                foreach(Row row in Table.Select())
+                foreach(Row row in table.Select())
                 {
                     Console.WriteLine(row.ToString());
                 }

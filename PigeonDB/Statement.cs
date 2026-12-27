@@ -6,18 +6,45 @@ internal class Statement
     public StatementType Type { get; set; }
     public Row? RowInput { get; set; }
 
-    public static Statement? PrepareStatement(string userInput)
+    public static Statement? PrepareStatement(string userInput, out string errorMessage)
     {
-        if (userInput.StartsWith("insert"))
+        errorMessage = "";
+        string[] input = userInput.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        if (input[0]=="insert")
         {
-            string[] input = userInput.Split(' ',StringSplitOptions.RemoveEmptyEntries);
-            if (input.Length != 4 || !int.TryParse(input[1], out int id) || Encoding.UTF8.GetByteCount(input[2])>Row.UsernameSize|| Encoding.UTF8.GetByteCount(input[3]) > Row.EmailSize) return null;
-            return new Statement() { Type = StatementType.Insert, RowInput = new Row(id, input[2], input[3]) };
+            if (input.Length != 4)
+            {
+                errorMessage = "Wrong number of arguments";
+                return null;
+            }
+
+            if (!int.TryParse(input[1], out int value))
+            {
+                errorMessage = "Id needs to be a number";
+                return null;
+            }
+            if (value < 0)
+            {
+                errorMessage = "Id needs not to be a negative number";
+                return null;
+            }
+            if (Encoding.UTF8.GetByteCount(input[2]) > Row.UsernameSize)
+            {
+                errorMessage = "Username needs to be at most 32 bytes";
+                return null;
+            }
+            if(Encoding.UTF8.GetByteCount(input[3]) > Row.EmailSize)
+            {
+                errorMessage = "Email needs to be at most 255 bytes";
+                return null;
+            }
+            return new Statement() { Type = StatementType.Insert, RowInput = new Row(value, input[2], input[3]) };
         }
-        if (userInput=="select")
+        if (input[0] == "select" && input.Length==1)
         {
             return new Statement() { Type = StatementType.Select };
         }
+        errorMessage = "Command is not either insert or select";
         return null;
     }
 }
