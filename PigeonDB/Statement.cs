@@ -40,8 +40,13 @@ internal class Statement
             }
             return new Statement() { Type = StatementType.Insert, RowInput = new Row(value, input[2], input[3]) };
         }
-        if (input[0] == "select" && input.Length==1)
+        if (input[0] == "select")
         {
+            if (input.Length != 1)
+            {
+                errorMessage = "Select needs to have no arguments";
+                return null;
+            }
             return new Statement() { Type = StatementType.Select };
         }
         errorMessage = "Command is not either insert or select";

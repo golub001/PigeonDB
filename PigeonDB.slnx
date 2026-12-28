@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="PigeonDB.Tests/PigeonDB.Tests.csproj" Id="0b6cb029-b6bf-4135-b0eb-a3b22d012458" />
   <Project Path="PigeonDB/PigeonDB.csproj" />
 </Solution>
