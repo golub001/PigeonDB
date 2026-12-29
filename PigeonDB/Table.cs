@@ -1,16 +1,18 @@
 ﻿namespace PigeonDB
 {
-    internal sealed class Table
+    internal sealed class Table:IDisposable
     {
-        public const int PageSize = 4096;
-        public const int MaxPages = 100;
-        public const int RowsPerPage = PageSize / Row.Size;
-        public const int MaxRows = MaxPages * RowsPerPage;
-
-        private readonly byte[]?[] pages=new byte[MaxPages][];
+        public const int RowsPerPage = Pager.PageSize / Row.Size;
+        public const int MaxRows = Pager.MaxPages * RowsPerPage;
 
         public int NumRows { get; private set; }
         public bool IsFull => NumRows >= MaxRows;
+        private Pager _pager;
+        public Table(String fileName)
+        {
+            _pager=new Pager(fileName);
+            NumRows=_pager.ReadRowCount();
+        }
         private Span<byte> GetRowSpan(int rowNumber)
         {
             if (rowNumber < 0 || rowNumber>NumRows)
@@ -19,12 +21,7 @@
             }
             int PageNumber = rowNumber / RowsPerPage;
             int RowIndex=rowNumber % RowsPerPage;
-            
-            if (RowIndex == 0 && pages[PageNumber]==null)
-            {
-                pages[PageNumber]=new byte[PageSize];
-            }
-            return pages[PageNumber].AsSpan(RowIndex*Row.Size,Row.Size);
+            return _pager.GetPage(PageNumber).Slice(RowIndex * Row.Size, Row.Size);
         }
         
         public bool InsertRow(Row row, out string s)
@@ -38,6 +35,15 @@
             NumRows++;
             s = "Operation successful!";
             return true;
+        }
+        public void Save()
+        {
+            _pager.WriteRowCount(NumRows);
+            _pager.Save();
+        }
+        public void Dispose()
+        {
+            _pager.Dispose();
         }
         public IEnumerable<Row> Select()
         {

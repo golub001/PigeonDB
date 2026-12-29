@@ -3,7 +3,7 @@ internal class Program
 {
     private static int Main(string[] args)
     {
-        Table table=new Table();
+        Table table=new Table("pigeondb");
         string? userInput;
         while (true)
         {
@@ -16,6 +16,7 @@ internal class Program
                 switch (userInput)
                 {
                     case ".exit":
+                        table.Save();
                         return 0;
                     case ".help":
                         Console.WriteLine("to do help ");

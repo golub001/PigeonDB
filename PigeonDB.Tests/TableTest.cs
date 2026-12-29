@@ -1,8 +1,18 @@
-﻿namespace PigeonDB.Tests
+﻿using System.Diagnostics;
+
+namespace PigeonDB.Tests
 {
-    public class TableTest
+    public class TableTest:IDisposable
     {
-        Table table=new Table();
+        Table table;
+        public TableTest() { 
+            table = new Table("test");
+        }
+        public void Dispose()
+        {
+            table.Dispose();
+            File.Delete("test.bin");
+        }
         [Fact]
         public void TableIsEmpty()
         {
@@ -46,6 +56,24 @@
             Assert.False(table.InsertRow(new Row(Table.MaxRows, "golub", "golub@gmail.com"),out string s));
             Assert.Equal("Table is full, insert is unsuccessful!", s);
             Assert.Equal(Table.MaxRows,table.NumRows);
+        }
+        [Fact]
+        public void TwoTablesSafe()
+        {
+            //Row row1 = new Row(0, "golub", "golub@gmail");
+            //Row row2 = new Row(1, "mata", "mata@gmail");
+            //Row row3 = new Row(3, "pera", "peric@gmail");
+            //List<Row> list = new List<Row>() { row1, row2, row3 };
+            //Assert.True(table.InsertRow(list[0], out _));
+            //Assert.True(table.InsertRow(list[1], out _));
+            //Assert.True(table.InsertRow(list[2], out _));
+            //Assert.Equal(3, table.NumRows);
+            //table.Save();
+            //table.Dispose();
+            //Table table2 = new Table("test");
+            //Assert.Equal(list, table2.Select());
+            //table2.Dispose();
+
         }
     }
 }

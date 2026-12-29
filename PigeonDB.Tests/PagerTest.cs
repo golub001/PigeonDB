@@ -65,7 +65,7 @@
             using (var pager = new Pager(fileName))
             {
                 Assert.Throws<ArgumentOutOfRangeException>(() => { pager.GetPage(-1); });
-                Assert.Throws<ArgumentOutOfRangeException>(() => { pager.GetPage(100); });
+                Assert.Throws<ArgumentOutOfRangeException>(() => { pager.GetPage(Pager.MaxPages); });
             }
             File.Delete(fileName + ".bin");
         }

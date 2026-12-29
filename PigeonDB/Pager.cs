@@ -1,4 +1,8 @@
-﻿namespace PigeonDB
+﻿using System;
+using System.Buffers.Binary;
+using System.Reflection;
+
+namespace PigeonDB
 {
     internal sealed class Pager: IDisposable
     {
@@ -12,7 +16,17 @@
         {
             this._file = new FileStream(fileName + ".bin", FileMode.OpenOrCreate);
         }
-
+        public int ReadRowCount()
+        {
+            if (_file.Length > 0)
+            {
+                byte[] meta= new byte[PageSize];
+                _file.Position = 0;
+                _file.ReadExactly(meta);
+                return BinaryPrimitives.ReadInt32LittleEndian(meta);
+            }
+            return 0;
+        }
         public Span<byte> GetPage(int index)
         {
             if(index < 0 || index >= MaxPages)
@@ -41,6 +55,13 @@
                 _file.Write(_pages[i]);
             }
             _file.Flush(true);
+        }
+        public void WriteRowCount(int rowCount)
+        {
+            byte[] bytes = new byte[PageSize];
+            BinaryPrimitives.WriteInt32LittleEndian(bytes, rowCount);
+            _file.Position = 0;
+            _file.Write(bytes);
         }
         public void Dispose()
         {
