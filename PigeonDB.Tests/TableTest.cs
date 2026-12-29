@@ -1,0 +1,50 @@
+﻿namespace PigeonDB.Tests
+{
+    public class TableTest
+    {
+        Table table=new Table();
+        [Fact]
+        public void TableIsEmpty()
+        {
+            Assert.Empty(table.Select());
+            Assert.Equal(0, table.NumRows);
+        }
+        [Fact]
+        public void Insert3()
+        {
+            Row row1 = new Row(0, "golub", "golub@gmail");
+            Row row2 = new Row(1, "mata", "mata@gmail");
+            Row row3 = new Row(3, "pera", "peric@gmail");
+            List<Row> list = new List<Row>(){ row1,row2,row3};
+            Assert.True(table.InsertRow(list[0], out _));
+            Assert.True(table.InsertRow(list[1], out _));
+            Assert.True(table.InsertRow(list[2], out _));
+            Assert.Equal(3, table.NumRows);
+            Assert.Equal(list, table.Select());
+        }
+        [Fact]
+        public void CheckForNextPage()
+        {
+            List<Row> list=new List<Row>();
+            for (int i = 0; i <= Table.RowsPerPage; i++)
+            {
+                Row row = new Row(i, "golub", "golub@gmail.com");
+                Assert.True(table.InsertRow(row, out _));
+                list.Add(row);
+            }
+            Assert.Equal(15, table.NumRows);
+            Assert.Equal(list,table.Select());
+        }
+        [Fact]
+        public void FullTable()
+        {
+
+            for (int i = 0; i <Table.MaxRows; i++)
+            {
+                Assert.True(table.InsertRow(new Row(i, "golub", "golub@gmail.com"), out _));
+            }
+            Assert.False(table.InsertRow(new Row(Table.MaxRows, "golub", "golub@gmail.com"),out string s));
+            Assert.Equal("Table is full, insert is unsuccessful!", s);
+        }
+    }
+}

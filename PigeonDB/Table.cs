@@ -11,14 +11,14 @@
 
         public int NumRows { get; private set; }
         public bool IsFull => NumRows >= MaxRows;
-        private Span<byte> GetRowSpan(int RowNumber)
+        private Span<byte> GetRowSpan(int rowNumber)
         {
-            if (RowNumber < 0)
+            if (rowNumber < 0 || rowNumber>NumRows)
             {
-                throw new ArgumentOutOfRangeException(nameof(RowNumber));
+                throw new ArgumentOutOfRangeException(nameof(rowNumber));
             }
-            int PageNumber = RowNumber / RowsPerPage;
-            int RowIndex=RowNumber % RowsPerPage;
+            int PageNumber = rowNumber / RowsPerPage;
+            int RowIndex=rowNumber % RowsPerPage;
             
             if (RowIndex == 0 && pages[PageNumber]==null)
             {
