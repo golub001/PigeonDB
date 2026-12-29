@@ -8,4 +8,7 @@
 	<ItemGroup>
 		<InternalsVisibleTo Include="PigeonDB.Tests" />
 	</ItemGroup>
+	<ItemGroup>
+	  <Folder Include="Databases\" />
+	</ItemGroup>
 </Project>

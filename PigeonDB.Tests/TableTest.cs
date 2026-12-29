@@ -45,6 +45,7 @@
             }
             Assert.False(table.InsertRow(new Row(Table.MaxRows, "golub", "golub@gmail.com"),out string s));
             Assert.Equal("Table is full, insert is unsuccessful!", s);
+            Assert.Equal(Table.MaxRows,table.NumRows);
         }
     }
 }
