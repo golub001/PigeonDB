@@ -1,6 +1,6 @@
 ﻿namespace PigeonDB
 {
-    internal sealed class Pager
+    internal sealed class Pager: IDisposable
     {
         public const int PageSize = 4096;
         public const int MaxPages = 100;
@@ -41,6 +41,10 @@
                 _file.Write(_pages[i]);
             }
             _file.Flush(true);
+        }
+        public void Dispose()
+        {
+            _file.Dispose();
         }
     }
 }
