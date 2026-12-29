@@ -60,19 +60,19 @@ namespace PigeonDB.Tests
         [Fact]
         public void TwoTablesSafe()
         {
-            //Row row1 = new Row(0, "golub", "golub@gmail");
-            //Row row2 = new Row(1, "mata", "mata@gmail");
-            //Row row3 = new Row(3, "pera", "peric@gmail");
-            //List<Row> list = new List<Row>() { row1, row2, row3 };
-            //Assert.True(table.InsertRow(list[0], out _));
-            //Assert.True(table.InsertRow(list[1], out _));
-            //Assert.True(table.InsertRow(list[2], out _));
-            //Assert.Equal(3, table.NumRows);
-            //table.Save();
-            //table.Dispose();
-            //Table table2 = new Table("test");
-            //Assert.Equal(list, table2.Select());
-            //table2.Dispose();
+            Row row1 = new Row(0, "golub", "golub@gmail");
+            Row row2 = new Row(1, "mata", "mata@gmail");
+            Row row3 = new Row(3, "pera", "peric@gmail");
+            List<Row> list = new List<Row>() { row1, row2, row3 };
+            Assert.True(table.InsertRow(list[0], out _));
+            Assert.True(table.InsertRow(list[1], out _));
+            Assert.True(table.InsertRow(list[2], out _));
+            Assert.Equal(3, table.NumRows);
+            table.Save();
+            table.Dispose();
+            Table table2 = new Table("test");
+            Assert.Equal(list, table2.Select());
+            table2.Dispose();
 
         }
     }
