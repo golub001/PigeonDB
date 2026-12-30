@@ -106,5 +106,52 @@ namespace PigeonDB.Tests
             Assert.Equal("Row with that id already exists!",s);
             Assert.Equal(1, table.NumRows);
         }
+        [Fact]
+        public void MiddleRowDelete()
+        {
+            Row row1 = new Row(0, "golub", "golub@gmail");
+            Row row2 = new Row(1, "mata", "mata@gmail");
+            Row row3 = new Row(2, "pera", "peric@gmail");
+            List<Row> list = new List<Row>() { row1, row2, row3 };
+            Assert.True(table.InsertRow(list[0], out _));
+            Assert.True(table.InsertRow(list[1], out _));
+            Assert.True(table.InsertRow(list[2], out _));
+            Assert.Equal(3, table.NumRows);
+            Assert.True(table.DeleteById(1));
+            Assert.Equal(2, table.NumRows);
+            list.RemoveAt(1);
+            Assert.Equal(list, table.Select());
+        }
+        [Fact]
+        public void LastRowDelete()
+        {
+            Row row1 = new Row(0, "golub", "golub@gmail");
+            Row row2 = new Row(1, "mata", "mata@gmail");
+            Row row3 = new Row(2, "pera", "peric@gmail");
+            List<Row> list = new List<Row>() { row1, row2, row3 };
+            Assert.True(table.InsertRow(list[0], out _));
+            Assert.True(table.InsertRow(list[1], out _));
+            Assert.True(table.InsertRow(list[2], out _));
+            Assert.Equal(3, table.NumRows);
+            Assert.True(table.DeleteById(2));
+            Assert.Equal(2, table.NumRows);
+            list.RemoveAt(2);
+            Assert.Equal(list, table.Select());
+        }
+        [Fact]
+        public void DeleteByUnknownId()
+        {
+            Row row1 = new Row(0, "golub", "golub@gmail");
+            Row row2 = new Row(1, "mata", "mata@gmail");
+            Row row3 = new Row(2, "pera", "peric@gmail");
+            List<Row> list = new List<Row>() { row1, row2, row3 };
+            Assert.True(table.InsertRow(list[0], out _));
+            Assert.True(table.InsertRow(list[1], out _));
+            Assert.True(table.InsertRow(list[2], out _));
+            Assert.Equal(3, table.NumRows);
+            Assert.False(table.DeleteById(5));
+            Assert.Equal(3, table.NumRows);
+            Assert.Equal(list, table.Select());
+        }
     }
 }
