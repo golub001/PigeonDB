@@ -53,10 +53,21 @@ internal class Program
                 bool check = table.InsertRow(statement.RowInput!, out string s);
                 Console.WriteLine(s);
                 return check;
-            case StatementType.Select:
+            case StatementType.Select when statement.Id==null:
                 foreach (Row row in table.Select())
                 {
                     Console.WriteLine(row.ToString());
+                }
+                return true;
+            case StatementType.Select when statement.Id!=null:
+                Row? ro = table.GetRowById(statement.Id.Value);
+                if (ro != null)
+                {
+                    Console.WriteLine(ro.ToString());
+                }
+                else
+                {
+                    Console.WriteLine("There isn't row with that id");
                 }
                 return true;
             default: return false;

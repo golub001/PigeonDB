@@ -23,10 +23,11 @@ namespace PigeonDB.Tests
             Assert.Equal(StatementType.Select, statement.Type);
             Assert.Empty(error);
         }
-        [Fact] public void SelectWithTwoArguments() {
-            Statement? statement = Statement.PrepareStatement("select 1", out string error);
+        [Fact] public void SelectWithMoreArguments() {
+
+            Statement? statement = Statement.PrepareStatement("select 1 3", out string error);
             Assert.Null(statement);
-            Assert.Equal("Select needs to have no arguments", error);
+            Assert.Equal("Select can have no more than 1 argument", error);
         }
         [Fact]
         public void PrepareNegativeId()

@@ -3,14 +3,14 @@
 namespace PigeonDB;
 internal class Statement
 {
-    public StatementType Type { get; set; }
-    public Row? RowInput { get; set; }
-
+    public StatementType Type { get; init; }
+    public Row? RowInput { get; init; }
+    public int? Id { get; init; }
     public static Statement? PrepareStatement(string userInput, out string errorMessage)
     {
         errorMessage = "";
         string[] input = userInput.Split(' ', StringSplitOptions.RemoveEmptyEntries);
-        if (input[0]=="insert")
+        if (input[0] == "insert")
         {
             if (input.Length != 4)
             {
@@ -33,7 +33,7 @@ internal class Statement
                 errorMessage = "Username needs to be at most 32 bytes";
                 return null;
             }
-            if(Encoding.UTF8.GetByteCount(input[3]) > Row.EmailSize)
+            if (Encoding.UTF8.GetByteCount(input[3]) > Row.EmailSize)
             {
                 errorMessage = "Email needs to be at most 255 bytes";
                 return null;
@@ -42,12 +42,25 @@ internal class Statement
         }
         if (input[0] == "select")
         {
-            if (input.Length != 1)
+            if (input.Length > 2)
             {
-                errorMessage = "Select needs to have no arguments";
+                errorMessage = "Select can have no more than 1 argument";
                 return null;
             }
-            return new Statement() { Type = StatementType.Select };
+            if (input.Length == 1)
+            {
+                return new Statement() { Type = StatementType.Select };
+            }
+
+            if (int.TryParse(input[1], out int id))
+            {
+                return new Statement { Type = StatementType.Select, Id = id };
+            }
+            else
+            {
+                errorMessage = "Id needs to be a number";
+                return null;
+            }
         }
         errorMessage = "Command is not either insert or select";
         return null;

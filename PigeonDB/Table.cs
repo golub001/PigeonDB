@@ -31,6 +31,11 @@
                 s = "Table is full, insert is unsuccessful!";
                 return false;
             }
+            if (GetRowById(row.Id) != null)
+            {
+                s = "Row with that id already exists!";
+                return false;
+            }
             row.Serialize(GetRowSpan(NumRows));
             NumRows++;
             s = "Operation successful!";
@@ -51,6 +56,17 @@
             {
                 yield return Row.Deserialize(GetRowSpan(i));
             }
+        }
+        public Row? GetRowById(int id)
+        {
+            foreach (Row row in this.Select())
+            {
+                if (row.Id == id)
+                {
+                    return row;
+                }
+            }
+            return null;
         }
     }
 }
