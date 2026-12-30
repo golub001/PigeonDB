@@ -59,14 +59,37 @@
         }
         public Row? GetRowById(int id)
         {
-            foreach (Row row in this.Select())
+            int? position=FindRowNumber(id);
+            if (position==null)
             {
-                if (row.Id == id)
+                return null;
+            }
+            return Row.Deserialize(GetRowSpan(position.Value));
+        }
+        private int? FindRowNumber(int rowId)//funkcija koja mi nalazi broj pozicije za row za odredjeni id
+        {
+            foreach ((int index,Row row) in Select().Index())
+            {
+                if(row.Id == rowId)
                 {
-                    return row;
+                    return index;
                 }
             }
             return null;
+        }
+        public bool DeleteById(int id)
+        {
+            int? position = FindRowNumber(id);
+            if (position == null)
+            {
+                return false;
+            }
+            Span<byte> bytes = GetRowSpan(position.Value);
+            Span<byte> lastBytes = GetRowSpan(NumRows-1);
+            lastBytes.CopyTo(bytes);
+            lastBytes.Clear();
+            NumRows--;
+            return true;
         }
     }
 }
