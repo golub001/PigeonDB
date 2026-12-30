@@ -98,5 +98,21 @@ namespace PigeonDB.Tests
             Assert.Equal(StatementType.Insert, statement.Type);
             Assert.Empty(error);
         }
+        [Fact]
+        public void SelectStatmentWithId()
+        {
+            Statement? statement = Statement.PrepareStatement("select 1", out string error);
+            Assert.NotNull(statement);
+            Assert.Equal(StatementType.Select, statement.Type);
+            Assert.Equal(1, statement.Id);
+            Assert.Empty(error);
+        }
+        [Fact]
+        public void BadSelectWithId()
+        {
+            Statement? statement = Statement.PrepareStatement("select asd", out string error);
+            Assert.Null(statement);
+            Assert.Equal("Id needs to be a number",error);
+        }
     }
 }
