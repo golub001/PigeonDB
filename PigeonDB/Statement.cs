@@ -64,6 +64,11 @@ internal class Statement
         }
         if (input[0] == "delete")
         {
+            if (input.Length > 2 || input.Length==1)
+            {
+                errorMessage = "Delete needs 1 argument";
+                return null;
+            }
             if (int.TryParse(input[1], out int id))
             {
                 return new Statement{ Type = StatementType.Delete, Id = id };
