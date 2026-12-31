@@ -62,6 +62,18 @@ internal class Statement
                 return null;
             }
         }
+        if (input[0] == "delete")
+        {
+            if (int.TryParse(input[1], out int id))
+            {
+                return new Statement{ Type = StatementType.Delete, Id = id };
+            }
+            else
+            {
+                errorMessage = "Id needs to be a number";
+                return null;
+            }
+        }
         errorMessage = "Command is not either insert or select";
         return null;
     }

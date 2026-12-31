@@ -70,6 +70,15 @@ internal class Program
                     Console.WriteLine("There isn't row with that id");
                 }
                 return true;
+            case StatementType.Delete:
+                if (table.DeleteById(statement.Id!.Value)) {
+                    Console.WriteLine("Sucesfully deleted 1 row");
+                }
+                else
+                {
+                    Console.WriteLine("There is no row with that id");
+                }
+                return true;
             default: return false;
         }
     }
