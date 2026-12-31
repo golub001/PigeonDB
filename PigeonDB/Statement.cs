@@ -79,7 +79,7 @@ internal class Statement
                 return null;
             }
         }
-        errorMessage = "Command is not either insert or select";
+        errorMessage = "Unknown Command";
         return null;
     }
 }

@@ -55,14 +55,14 @@ namespace PigeonDB.Tests
         {
             Statement? statement = Statement.PrepareStatement("asd", out string error);
             Assert.Null(statement);
-            Assert.Equal("Command is not either insert or select", error);
+            Assert.Equal("Unknown Command", error);
         }
         [Fact]
         public void UnknownCommand2()
         {
             Statement? statement = Statement.PrepareStatement("insertasd 1 pera pera@gmail.com", out string error);
             Assert.Null(statement);
-            Assert.Equal("Command is not either insert or select", error);
+            Assert.Equal("Unknown Command", error);
         }
         [Fact]
         public void NameSize()
@@ -113,6 +113,36 @@ namespace PigeonDB.Tests
             Statement? statement = Statement.PrepareStatement("select asd", out string error);
             Assert.Null(statement);
             Assert.Equal("Id needs to be a number",error);
+        }
+        [Fact]
+        public void DeleteStatement()
+        {
+            Statement? statement = Statement.PrepareStatement("delete 1", out string error);
+            Assert.NotNull(statement);
+            Assert.Equal(StatementType.Delete, statement.Type);
+            Assert.Equal(1, statement.Id);
+            Assert.Empty(error);
+        }
+        [Fact]
+        public void DeleteStatementWithoutId()
+        {
+            Statement? statement = Statement.PrepareStatement("delete", out string error);
+            Assert.Null(statement);
+            Assert.Equal("Delete needs 1 argument", error);
+        }
+        [Fact]
+        public void DeleteStatementWith2Ids()
+        {
+            Statement? statement = Statement.PrepareStatement("delete 1 2", out string error);
+            Assert.Null(statement);
+            Assert.Equal("Delete needs 1 argument", error);
+        }
+        [Fact]
+        public void DeleteStatementWithIdAsString()
+        {
+            Statement? statement = Statement.PrepareStatement("delete asd", out string error);
+            Assert.Null(statement);
+            Assert.Equal("Id needs to be a number", error);
         }
     }
 }

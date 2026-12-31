@@ -72,7 +72,7 @@ internal class Program
                 return true;
             case StatementType.Delete:
                 if (table.DeleteById(statement.Id!.Value)) {
-                    Console.WriteLine("Sucesfully deleted 1 row");
+                    Console.WriteLine("Succesfully deleted 1 row");
                 }
                 else
                 {
