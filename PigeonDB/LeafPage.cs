@@ -27,9 +27,9 @@ namespace PigeonDB
         }
         private void MoveRowToNextSlot(int index)
         {
-            Row row = Row.Deserialize(GetSpanForIndex(index));
-            GetSpanForIndex(index).Clear();
-            row.Serialize(GetSpanForIndex(index+1));
+            Row row = Row.Deserialize(GetRowSpan(index));
+            GetRowSpan(index).Clear();
+            row.Serialize(GetRowSpan(index+1));
         }
         public void AddRow(Row row)
         {
@@ -40,7 +40,7 @@ namespace PigeonDB
             int postion = 0;
             for (int i = 0; i < NumRows; i++)
             {
-                if (row.Id < Row.Deserialize(GetSpanForIndex(i)).Id)
+                if (row.Id < Row.Deserialize(GetRowSpan(i)).Id)
                 {
                     break;
                 }
@@ -53,7 +53,7 @@ namespace PigeonDB
             {
                 MoveRowToNextSlot(i);
             }
-            row.Serialize(GetSpanForIndex(postion));
+            row.Serialize(GetRowSpan(postion));
             NumRows += 1;
         }
         public Span<byte> ReturnHalfSpan()
@@ -74,14 +74,14 @@ namespace PigeonDB
         public IEnumerable<Row> Select(){
             for(int i = 0; i < NumRows; i++)
             {
-                yield return Row.Deserialize(GetSpanForIndex(i));
+                yield return Row.Deserialize(GetRowSpan(i));
             }    
         }
         public Row? FindRowByIndex(int index)
         {
             if (index < NumRows)
             {
-                return Row.Deserialize(GetSpanForIndex(index));
+                return Row.Deserialize(GetRowSpan(index));
             }
             return null;
         }
@@ -118,11 +118,11 @@ namespace PigeonDB
         }
         public void DeleteIndex(int index)
         {
-            GetSpanForIndex(index).Clear();
+            GetRowSpan(index).Clear();
             for(int i = index; i < NumRows-1; i++)
             {
-                GetSpanForIndex(i+1).CopyTo(GetSpanForIndex(i));
-                GetSpanForIndex(i+1).Clear();
+                GetRowSpan(i+1).CopyTo(GetRowSpan(i));
+                GetRowSpan(i+1).Clear();
 
             }
             NumRows--;
@@ -134,7 +134,7 @@ namespace PigeonDB
             DeleteIndex(index.Value);
             return true;
         }
-        private Span<byte> GetSpanForIndex(int index)
+        private Span<byte> GetRowSpan(int index)
         {
             if (index > NumRows)
             {
