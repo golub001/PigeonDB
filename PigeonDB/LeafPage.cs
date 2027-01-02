@@ -55,5 +55,20 @@ namespace PigeonDB
             row.Serialize(_bytes.AsSpan(RowsOffset + postion * Row.Size, Row.Size));
             NumRows += 1;
         }
+        public Span<byte> ReturnHalfSpan()
+        {
+            return _bytes.AsSpan(RowsOffset + (NumRows / 2) * Row.Size,(NumRows-(NumRows / 2)) * Row.Size);
+        }
+        public void DeleteHalfRows()
+        {
+            _bytes.AsSpan(RowsOffset + (NumRows / 2) * Row.Size, (NumRows - (NumRows / 2)) * Row.Size).Clear();
+            NumRows = (NumRows / 2);
+        }
+        public static LeafPage CreateNewPage(Span<byte> data)
+        {
+            var leaf= new LeafPage(new byte[Pager.PageSize]) {NumRows=data.Length/Row.Size};
+            data.CopyTo(leaf._bytes.AsSpan(RowsOffset, leaf.NumRows*Row.Size));
+            return leaf;
+        }
     }
 }
